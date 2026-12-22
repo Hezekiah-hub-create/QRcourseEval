@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+  /* Unified HTU Deep Navy Blue Scale (matched with mobile app #000066) */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #2563eb;
+  --color-primary-600: #1d4ed8;
+  --color-primary-700: #0a1f7a;
+  --color-primary-800: #000066;
+  --color-primary-900: #000044;
+
+  --color-accent: #2563eb;
+  --color-background: #f4f7fc;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-border: #e2e8f0;
+}
+
+:root {
+  --htu-navy: #000066;
+  --htu-navy-dark: #000044;
+  --htu-navy-mid: #0c237d;
+  --htu-blue: #1d4ed8;
+  --htu-blue-bright: #2563eb;
+  --htu-blue-50: #eef2ff;
+  --htu-blue-100: #e0e7ff;
+  --htu-blue-200: #c7d2fe;
+  --htu-surface: #f4f7fc;
+  --htu-card: #ffffff;
+  --htu-text: #0f172a;
+  --htu-text-muted: #64748b;
+  --htu-border: #e2e8f0;
+  --htu-shadow: 0 4px 20px rgba(0, 0, 102, 0.06);
+  --htu-shadow-lg: 0 12px 32px rgba(0, 0, 102, 0.12);
+
+  --primary-color: #000066;
+  --secondary-color: #1d4ed8;
+  --accent-color: #60a5fa;
+  --background-color: #f4f7fc;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+  --error-color: #dc2626;
+  --success-color: #16a34a;
+  --warning-color: #d97706;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--htu-surface);
+  color: var(--htu-text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef2ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #93a8f8;
+}
+
+/* Unified HTU Blue input focus styles */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--htu-navy) !important;
+  box-shadow: 0 0 0 3px rgba(0, 0, 102, 0.12);
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Reusable HTU Card & Table Helpers */
+.htu-card {
+  background: var(--htu-card);
+  border: 1px solid var(--htu-border);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.htu-btn-primary {
+  background: #000066;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+.htu-btn-primary:hover:not(:disabled) {
+  background: #00004d;
+}

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTU BTech CS Level 400 - Project Topic Proposal (Group BCSC_011)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
+
+    :root {
+      --primary: #1e3a8a;      /* HTU Academic Navy */
+      --primary-dark: #0f172a;
+      --accent: #2563eb;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --bg-light: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: #e2e8f0;
+      line-height: 1.4;
+      font-size: 9.6pt;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Floating Action Bar (hidden when printing) */
+    .no-print {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #0f172a;
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .no-print .title {
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .no-print .badge {
+      background: #2563eb;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .no-print button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+    .no-print button:hover {
+      background: #1d4ed8;
+    }
+
+    /* A4 Printable Sheet */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: white;
+      padding: 16mm 18mm 14mm 18mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      position: relative;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Academic Header */
+    .inst-header {
+      text-align: center;
+      border-bottom: 2.5px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+    }
+    .inst-header .logo-title {
+      font-size: 13.5pt;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      text-transform: uppercase;
+      font-family: 'Merriweather', serif;
+    }
+    .inst-header .sub-title {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 1px;
+      letter-spacing: 0.3px;
+    }
+    .inst-header .dept-title {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 1px;
+    }
+
+    /* Meta Details Grid */
+    .meta-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 14px;
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 11px;
+      margin-bottom: 9px;
+      font-size: 8.8pt;
+    }
+    .meta-item {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .meta-label {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 85px;
+    }
+    .meta-val {
+      color: #1e293b;
+    }
+
+    /* Topic Title Banner */
+    .topic-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border-left: 4.5px solid var(--primary);
+      border-top: 1px solid #dbeafe;
+      border-right: 1px solid #dbeafe;
+      border-bottom: 1px solid #dbeafe;
+      border-radius: 0 5px 5px 0;
+      padding: 7px 11px;
+      margin-bottom: 9px;
+    }
+    .topic-badge {
+      font-size: 7.2pt;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      margin-bottom: 1px;
+    }
+    .topic-heading {
+      font-size: 11pt;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.25;
+    }
+
+    /* Content Sections */
+    .section-block {
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 9.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
+    .section-num {
+      background: var(--primary);
+      color: white;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6.8pt;
+      font-weight: 700;
+    }
+
+    p, li {
+      font-size: 8.8pt;
+      line-height: 1.38;
+      color: #1e293b;
+      text-align: justify;
+    }
+
+    .sub-lead {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    ul.bullet-list {
+      list-style-type: disc;
+      padding-left: 16px;
+      margin-top: 2px;
+    }
+    ul.bullet-list li {
+      margin-bottom: 2.5px;
+    }
+
+    /* Page Footer */
+    .sheet-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.6pt;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+    .sheet-footer .left {
+      font-weight: 600;
+    }
+
+    /* Group Members Table on Checklist Page */
+    .members-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 12px 0;
+      font-size: 8.6pt;
+    }
+    .members-table th, .members-table td {
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      text-align: left;
+    }
+    .members-table th {
+      background: var(--bg-light);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .qa-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3.5px solid #2563eb;
+      border-radius: 4px;
+      padding: 6px 9px;
+      margin-bottom: 6px;
+    }
+    .qa-q {
+      font-weight: 700;
+      font-size: 8.6pt;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    .qa-a {
+      font-size: 8pt;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    /* Print Media Query */
+    @media print {
+      body {
+        background: transparent !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        height: 100vh !important;
+        padding: 13mm 15mm 11mm 15mm !important;
+        page-break-after: always !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Print Controls (Hidden upon print) -->
+  <div class="no-print">
+    <div class="title">
+      <span>Ho Technical University &bull; BTech Computer Science (Level 400)</span>
+      <span class="badge">Group BCSC_011 Capstone Proposal</span>
+    </div>
+    <div>
+      <button onclick="window.print()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Print / Save as PDF (Ctrl + P)
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- PAGE 1: ONE-PAGE CAPSTONE PROJECT TOPIC PROPOSAL         -->
+  <!-- ======================================================== -->
+  <div class="sheet">
+    <div>
+      <!-- Institutional Header -->
+      <div class="inst-header">
+        <div class="logo-title">HO TECHNICAL UNIVERSITY</div>
+        <div class="sub-title">FACULTY OF APPLIED SCIENCES AND TECHNOLOGY</div>
+        <div class="dept-title">DEPARTMENT OF COMPUTER SCIENCE &bull; FINAL YEAR PROJECT SUPERVISION</div>
+      </div>
+
+      <!-- Metadata Box -->
+      <div class="meta-box">
+        <div class="meta-item">
+          <span class="meta-label">Group ID:</span>
+          <span class="meta-val"><strong>Group BCSC_011</strong></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Programme:</span>
+          <span class="meta-val">BTech Computer Science (Level 400) &bull; Regular / Weekend</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Academic Year:</span>
+          <span class="meta-val">2026 / 2027</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Repository:</span>
+          <span class="meta-val"><a href="https://github.com/Hezekiah-hub-create/SMF" style="color:#2563eb; text-decoration:none;">github.com/Hezekiah-hub-create/SMF</a></span>
+        </div>
+      </div>
+
+      <!-- Topic Title Banner -->
+      <div class="topic-banner">
+        <div class="topic-badge">PROPOSED PROJECT TOPIC &bull; SUPERVISION MEETING 1 SUBMISSION</div>
+        <div class="topic-heading">QR-Based Student Feedback &amp; Course Evaluation System with Automated Sentiment Intelligence</div>
+      </div>
+
+      <!-- Section 2: Problem Statement -->
+      <div class="section-block">
+        <div class="section-title">
+          <span class="section-num">2</span> Problem Statement
+        </div>
+        <p style="margin-bottom: 3.5px;">
+          <span class="sub-lead">The problem:</span> Current feedback mechanisms in higher education—including our institution's baseline systems—suffer from four critical flaws: 
+          <strong>(1) Summative Latency:</strong> Feedback is traditionally collected via slow end-of-semester surveys or retroactive grievance tickets, arriving weeks too late to pinpoint which specific lecture failed or to help the current cohort. 
+          <strong>(2) The Anonymity vs. Integrity Paradox:</strong> When feedback systems require user logins, students withhold honest criticism for fear of academic victimization; conversely, open anonymous forms lack cohort validation, allowing cross-department data contamination (e.g., non-CS students scanning and skewing CS course evaluations). 
+          <strong>(3) Cohort Blindness:</strong> Baseline systems fail to accurately separate distinct academic delivery streams, specifically failing to account for HTU's <em>Regular (weekday)</em> and <em>Weekend (sandwich)</em> cohorts. 
+          <strong>(4) The Qualitative Bottleneck:</strong> Written comments provide the richest pedagogical insights, but manually reading hundreds of comments is prohibitive for lecturers and Quality Assurance staff, leaving critical critique unanalysed.
+        </p>
+        <p style="margin-bottom: 3.5px;">
+          <span class="sub-lead">Why it matters:</span> Lecturers operate blind to mid-semester comprehension gaps, department leadership lacks verified continuous instructional evidence across regular and weekend streams, and students remain disengaged from their learning outcomes.
+        </p>
+        <p>
+          <span class="sub-lead">Who is affected:</span> Students, lecturers, heads of department (HODs), and institutional quality-assurance directorates.
+        </p>
+      </div>
+
+      <!-- Section 3: Proposed Solution -->
+      <div class="section-block">
+        <div class="section-title">
+          <span class="section-num">3</span> Proposed Solution
+        </div>
+        <p style="margin-bottom: 4px;">
+          A secure, QR-based micro-evaluation platform that captures formative, session-level feedback and converts qualitative commentary into actionable pedagogical intelligence. The project directly builds upon and enhances our existing Student Management &amp; Feedback System (<strong>github.com/Hezekiah-hub-create/SMF</strong>), transforming it from a passive ticketing tool into an active, intelligent evaluation platform.
+        </p>
+        <ul class="bullet-list">
+          <li><strong>How it works:</strong> At the conclusion of a lecture, the lecturer launches a branded Fullscreen Projector Slide displaying an ephemeral, time-sensitive QR code. Students scan it using their smartphone to complete a frictionless 45-second micro-evaluation rating clarity, engagement, pace, and overall delivery (1 to 5), plus an optional comment.</li>
+          <li><strong>Zero-Knowledge Cohort Verification:</strong> To resolve cross-department data contamination while guaranteeing complete student safety, the backend cryptographically verifies that the submitter belongs to the designated department and stream (<em>BTech CS 400 Regular vs. Weekend</em>) without ever linking, tracking, or storing student index numbers, IP addresses, or user ObjectIds on the evaluation record.</li>
+          <li><strong>AI &amp; Sentiment Intelligence:</strong> Each qualitative comment is scored in real time using <strong>VADER</strong> (Valence Aware Dictionary and sEntiment Reasoner), generating compound polarity metrics (-1.0 to +1.0) and categorical classifications (Positive, Neutral, Negative). Interactive dashboards display per-session metrics, longitudinal semester trajectories, and automated low-rating alerts.</li>
+          <li><strong>Technologies:</strong> Node.js, Express, and MongoDB Atlas backend; React (Vite + Tailwind CSS) analytics dashboard; React Native (Expo) cross-platform mobile application with LAN-aware networking; Python for NLP sentiment benchmarking experiments.</li>
+          <li><strong>Research and testing:</strong> Hand-label at least <strong>300 real qualitative feedback comments</strong> with two independent annotators to benchmark sentiment classification accuracy on local student phrasing; pilot the system across at least <strong>five live lecture sessions</strong> (covering both Regular and Weekend cohorts); and measure usability and user trust using the standardized <strong>System Usability Scale (SUS)</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- Section 4: Expected Outcome -->
+      <div class="section-block">
+        <div class="section-title">
+          <span class="section-num">4</span> Expected Outcome
+        </div>
+        <ul class="bullet-list">
+          <li>A fully functional, production-grade QR feedback and course evaluation platform deployed on web and mobile with verified cross-department access barriers.</li>
+          <li>An automated NLP sentiment pipeline converting unstructured qualitative commentary into immediate visual dashboards and automated pedagogical flags.</li>
+          <li>A de-identified, hand-labelled dataset of Ghanaian technical university student feedback with empirical sentiment classification accuracy (F1 &gt; 0.85).</li>
+          <li>Documented pilot findings demonstrating a marked increase in student participation (&gt;75%), high usability scores (SUS &gt; 80), and verified anonymity across regular and weekend lecture streams.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Page Footer -->
+    <div class="sheet-footer">
+      <div class="left">Group BCSC_011 &bull; BTech Computer Science (Level 400)</div>
+      <div>Ho Technical University &bull; One-Page Project Topic Proposal</div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- PAGE 2: LOGBOOK COVER & MEETING 1 DEFENSE CHEAT SHEET    -->
+  <!-- ======================================================== -->
+  <div class="sheet">
+    <div>
+      <!-- Institutional Header -->
+      <div class="inst-header">
+        <div class="logo-title">HO TECHNICAL UNIVERSITY</div>
+        <div class="sub-title">FACULTY OF APPLIED SCIENCES AND TECHNOLOGY</div>
+        <div class="dept-title">DEPARTMENT OF COMPUTER SCIENCE &bull; SUPERVISION MEETING 1 PREPARATION</div>
+      </div>
+
+      <div class="topic-banner">
+        <div class="topic-badge">GROUP SUPERVISION LOGBOOK &amp; MEETING 1 DOSSIER</div>
+        <div class="topic-heading">Project Supervision Logbook Information &bull; Group BCSC_011</div>
+      </div>
+
+      <!-- Logbook Group Details -->
+      <div class="section-block">
+        <div class="section-title">
+          <span class="section-num">1</span> Logbook Front Cover Information
+        </div>
+        <p style="margin-bottom: 5px;">Fill in the following official details on the printed Project Supervision Logbook cover:</p>
+        <table class="members-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Field</th>
+              <th>Official Value for Logbook</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Group Number</strong></td>
+              <td><strong>BCSC_011</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Class / Cohort</strong></td>
+              <td><strong>BTech Computer Science (Level 400) &bull; Regular / Weekend</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Project Supervisor</strong></td>
+              <td><em>(Insert Supervisor's Full Name &amp; Title)</em></td>
+            </tr>
+            <tr>
+              <td><strong>Project Title (Proposed)</strong></td>
+              <td><strong>QR-Based Student Feedback &amp; Course Evaluation System with Automated Sentiment Intelligence</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Repository Link</strong></td>
+              <td>https://github.com/Hezekiah-hub-create/SMF</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="font-size: 8.5pt; font-weight: 700; color: var(--primary); margin: 7px 0 2px 0;">GROUP MEMBERS ROSTER:</div>
+        <table class="members-table">
+          <thead>
+            <tr>
+              <th style="width: 8%;">#</th>
+              <th style="width: 42%;">Full Name</th>
+              <th style="width: 30%;">Index Number</th>
+              <th style="width: 20%;">Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>________________________________________</td>
+              <td>____________________</td>
+              <td><strong>Group Leader</strong></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>________________________________________</td>
+              <td>____________________</td>
+              <td>Member</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>________________________________________</td>
+              <td>____________________</td>
+              <td>Member</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>________________________________________</td>
+              <td>____________________</td>
+              <td>Member</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Supervision Defense Cheat Sheet -->
+      <div class="section-block">
+        <div class="section-title">
+          <span class="section-num">2</span> Supervisor Meeting 1 Defense Cheat Sheet
+        </div>
+        
+        <div class="qa-box">
+          <div class="qa-q">Q1: "What was wrong with the previous feedback system?"</div>
+          <div class="qa-a"><strong>Answer:</strong> <em>"The baseline system was designed like a helpdesk/complaint ticketing portal (`Feedback.js`). It was retroactive, summative, and had an Anonymity vs. Integrity paradox: requiring logins made students fear retaliation, while public forms let anyone from any department submit fake reviews. Furthermore, written comments were never analysed automatically."</em></div>
+        </div>
+
+        <div class="qa-box">
+          <div class="qa-q">Q2: "How does your implementation solve the Anonymity vs. Integrity paradox?"</div>
+          <div class="qa-a"><strong>Answer:</strong> <em>"We implemented Zero-Knowledge Cohort Verification. The backend verifies cryptographically that the student belongs to the designated department and cohort (e.g. BTech CS 400 Regular/Weekend), but it does not save the student's ID, index number, or user reference on the evaluation record. The data is 100% untraceable to individual students."</em></div>
+        </div>
+
+        <div class="qa-box">
+          <div class="qa-q">Q3: "Is this project feasible within one semester? Can you finish on time?"</div>
+          <div class="qa-a"><strong>Answer:</strong> <em>"Yes, sir/madam. We are not starting from scratch. We already have an established, working codebase at <code>github.com/Hezekiah-hub-create/SMF</code> with student enrollment, courses, sessions, authentication, and QR generation. Our capstone specifically adds the evaluation pipeline, sentiment NLP, and analytical dashboards."</em></div>
+        </div>
+
+        <div class="qa-box">
+          <div class="qa-q">Q4: "What makes this a final-year CS project rather than just a simple CRUD website?"</div>
+          <div class="qa-a"><strong>Answer:</strong> <em>"The academic and engineering contribution lies in the Natural Language Processing sentiment analysis pipeline (evaluating VADER and text models on 300+ hand-labelled Ghanaian student comments), real-time longitudinal analytics, and empirical pilot validation using the System Usability Scale (SUS)."</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page Footer -->
+    <div class="sheet-footer">
+      <div class="left">Group BCSC_011 &bull; BTech Computer Science (Level 400)</div>
+      <div>Ho Technical University &bull; Logbook &amp; Meeting Guide</div>
+    </div>
+  </div>
+
+</body>
+</html>
