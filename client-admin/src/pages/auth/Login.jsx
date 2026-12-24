@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import platformService from '../../services/platformService';
 import { apiUrl } from '../../config/apiConfig';
 import '../../pages/auth/auth.css';
 import logoImg from '../../assets/logo.jpg';
@@ -15,14 +14,7 @@ const Login = () => {
   const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [demoAccounts, setDemoAccounts] = useState([]);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    platformService.getDemoAccounts().then((list) => {
-      setDemoAccounts(list.filter((a) => a.role !== 'student'));
-    }).catch(() => {});
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -133,39 +125,6 @@ const Login = () => {
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
-
-          {demoAccounts.length > 0 && (
-            <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid #e2e8f0' }}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: '#475569', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                Demo Quick-Fill (Local Preview Mode)
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {demoAccounts.map((acc) => (
-                  <button
-                    key={acc.email}
-                    type="button"
-                    onClick={() => {
-                      setIdentifier(acc.email);
-                      setPassword(acc.password);
-                      setError('');
-                    }}
-                    style={{
-                      fontSize: 12,
-                      padding: '6px 11px',
-                      borderRadius: 9,
-                      border: '1px solid #c7d2fe',
-                      background: '#eef2ff',
-                      color: '#000066',
-                      cursor: 'pointer',
-                      fontWeight: 600,
-                    }}
-                  >
-                    {acc.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </div>
