@@ -125,7 +125,6 @@ class DataStore {
       { course_id: c1Id, student_id: stu4Id, enrolled_at: new Date().toISOString() },
       { course_id: c1Id, student_id: stu7Id, enrolled_at: new Date().toISOString() },
       { course_id: c2Id, student_id: stu5Id, enrolled_at: new Date().toISOString() },
-      { course_id: c2Id, student_id: stu1Id, enrolled_at: new Date().toISOString() },
       { course_id: c3Id, student_id: stu1Id, enrolled_at: new Date().toISOString() },
       { course_id: c3Id, student_id: stu2Id, enrolled_at: new Date().toISOString() },
       { course_id: c3Id, student_id: stu7Id, enrolled_at: new Date().toISOString() },

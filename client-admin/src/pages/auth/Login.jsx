@@ -73,7 +73,6 @@ const Login = () => {
           </div>
           <h1>HTU Course<br />Evaluation Portal</h1>
           <p>Ho Technical University — Staff &amp; Academic Oversight</p>
-          <div className="auth-brand-badge">Staff &amp; Quality Assurance Portal</div>
         </div>
       </div>
 
