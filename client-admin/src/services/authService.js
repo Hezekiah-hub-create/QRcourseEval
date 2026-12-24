@@ -1,4 +1,6 @@
-const API_BASE = '/api/auth'
+import { apiUrl } from '../config/apiConfig'
+
+const API_BASE = apiUrl('/api/auth')
 
 const json = async (res) => {
 	const text = await res.text()

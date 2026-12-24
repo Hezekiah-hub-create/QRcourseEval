@@ -30,8 +30,12 @@ export const AuthProvider = ({ children }) => {
         try {
           // Verify token by fetching profile
           const userData = await authService.getProfile();
-          setUser(userData);
-          setIsAuthenticated(true);
+          if (userData && (userData.user_id || userData.role || userData.email)) {
+            setUser(userData);
+            setIsAuthenticated(true);
+          } else {
+            throw new Error('Invalid profile response');
+          }
         } catch (error) {
           // Token invalid, clear storage
           localStorage.removeItem('token');
