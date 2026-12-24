@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { FEATURE_FLAGS } from '../config/featureFlags';
 import Login from '../pages/auth/Login';
 import ForgotPassword from '../pages/auth/ForgotPassword';
 import DashboardLayout from '../layouts/DashboardLayout';
@@ -45,6 +46,18 @@ const PublicRoute = ({ children }) => {
   return children;
 };
 
+const MilestonePlaceholder = ({ title, description }) => (
+  <div style={{ padding: '48px 20px', maxWidth: 640, margin: '0 auto' }}>
+    <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 14, padding: 32, textAlign: 'center' }}>
+      <div style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', background: '#eef2ff', color: '#000066', padding: '4px 10px', borderRadius: 999, marginBottom: 14 }}>
+        In Development — Next Milestone
+      </div>
+      <h2 style={{ margin: '0 0 10px', fontSize: 20, fontWeight: 700, color: '#0f172a' }}>{title}</h2>
+      <p style={{ margin: 0, fontSize: 14, color: '#475569', lineHeight: 1.6 }}>{description}</p>
+    </div>
+  </div>
+);
+
 const AppRoutes = () => (
   <Routes>
     <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
@@ -80,7 +93,14 @@ const AppRoutes = () => (
         path="trends"
         element={
           <ProtectedRoute allowedRoles={['lecturer', 'hod', 'dean_faculty', 'quality_assurance', 'admin']}>
-            <LecturerTrends />
+            {FEATURE_FLAGS.ENABLE_TRENDS ? (
+              <LecturerTrends />
+            ) : (
+              <MilestonePlaceholder
+                title="Evaluation Trends & Sentiment Analytics"
+                description="This module is scheduled for the next development phase after dataset annotation and baseline evaluation are completed."
+              />
+            )}
           </ProtectedRoute>
         }
       />
@@ -88,7 +108,14 @@ const AppRoutes = () => (
         path="monitor"
         element={
           <ProtectedRoute allowedRoles={['hod', 'dean_faculty', 'quality_assurance', 'admin']}>
-            <DepartmentalMonitor />
+            {FEATURE_FLAGS.ENABLE_MONITOR ? (
+              <DepartmentalMonitor />
+            ) : (
+              <MilestonePlaceholder
+                title="Presence & Compliance Monitor"
+                description="This module is scheduled for the next development phase following campus GPS field testing and threshold calibration."
+              />
+            )}
           </ProtectedRoute>
         }
       />
