@@ -4,6 +4,7 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const dotenv = require('dotenv');
 const path = require('path');
+const fs = require('fs');
 
 // Load env vars from server directory
 dotenv.config({ path: path.join(__dirname, '.env') });
@@ -30,9 +31,14 @@ app.use(
 app.use(morgan('dev'));
 app.use(express.json({ limit: '1mb' }));
 
-// Static uploads & built web portal
+// Static uploads & built web portal (served when client-admin/dist exists)
+const clientDistDir = path.join(__dirname, '../client-admin/dist');
+const clientIndexFile = path.join(clientDistDir, 'index.html');
+const hasClientBuild = fs.existsSync(clientIndexFile);
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-app.use(express.static(path.join(__dirname, '../client-admin/dist')));
+if (hasClientBuild) {
+  app.use(express.static(clientDistDir));
+}
 
 // Core Chapter 3 API Routes (Supabase PostgreSQL / In-Memory Demo)
 app.use('/api/auth', require('./routes/v2AuthRoutes'));
@@ -60,7 +66,15 @@ app.use('/api', (_req, res) => {
 });
 
 app.use((_req, res) => {
-  res.sendFile(path.join(__dirname, '../client-admin/dist', 'index.html'));
+  if (hasClientBuild) {
+    return res.sendFile(clientIndexFile);
+  }
+  return res.json({
+    status: 'ok',
+    service: 'HTU QR-Based Real-Time Student Feedback & Course Evaluation API',
+    dbMode: dataStore.mode,
+    health: '/api/health',
+  });
 });
 
 // Centralised Error Handler

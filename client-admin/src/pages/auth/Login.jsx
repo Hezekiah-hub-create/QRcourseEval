@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import platformService from '../../services/platformService';
+import { apiUrl } from '../../config/apiConfig';
 import '../../pages/auth/auth.css';
 import logoImg from '../../assets/logo.jpg';
 import useBrandColors from '../../hooks/useBrandColors';
@@ -32,7 +33,7 @@ const Login = () => {
     }
     setLoading(true);
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(apiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ identifier, password, remember }),

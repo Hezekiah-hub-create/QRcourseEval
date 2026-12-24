@@ -6,6 +6,8 @@
  * - `redeemAnonymousEvaluation` sends NO Authorization header and NO credentials/cookies
  */
 
+import { apiUrl } from '../config/apiConfig';
+
 const parseJson = async (res) => {
   const text = await res.text();
   try {
@@ -24,7 +26,7 @@ const authHeaders = () => {
 };
 
 const req = async (url, options = {}) => {
-  const res = await fetch(url, {
+  const res = await fetch(apiUrl(url), {
     ...options,
     headers: {
       ...authHeaders(),
@@ -43,8 +45,8 @@ const req = async (url, options = {}) => {
 
 const platformService = {
   // Health, Demo Accounts & User Provisioning (ICT / SRIS Admin)
-  getHealth: () => fetch('/api/health').then(parseJson),
-  getDemoAccounts: () => fetch('/api/auth/demo-accounts').then(parseJson).then((r) => r.data || []),
+  getHealth: () => fetch(apiUrl('/api/health')).then(parseJson),
+  getDemoAccounts: () => fetch(apiUrl('/api/auth/demo-accounts')).then(parseJson).then((r) => r.data || []),
   getUsers: (role = '') =>
     req(`/api/auth/users${role ? `?role=${encodeURIComponent(role)}` : ''}`).then((r) => r.data || []),
   createUser: (payload) =>
@@ -100,7 +102,7 @@ const platformService = {
 
   subscribeSessionStream: (sessionId, onUpdate, onStatus) => {
     const token = localStorage.getItem('token') || '';
-    const es = new EventSource(`/api/sessions/${sessionId}/stream?token=${encodeURIComponent(token)}`);
+    const es = new EventSource(apiUrl(`/api/sessions/${sessionId}/stream?token=${encodeURIComponent(token)}`));
     es.addEventListener('dashboard_update', (ev) => {
       try {
         const data = JSON.parse(ev.data);
@@ -132,7 +134,7 @@ const platformService = {
 
   // Student Web Check-In + Credential Issuance
   resolvePublicToken: async (token) => {
-    const res = await fetch(`/api/sessions/public/resolve-token?token=${encodeURIComponent(token)}`);
+    const res = await fetch(apiUrl(`/api/sessions/public/resolve-token?token=${encodeURIComponent(token)}`));
     const data = await parseJson(res);
     if (!res.ok) {
       const err = new Error(data.message || 'Invalid or expired lecture link.');
@@ -170,7 +172,7 @@ const platformService = {
 
   // STRICTLY UNAUTHENTICATED ANONYMOUS SUBMISSION (Act 843 Privacy Boundary)
   redeemAnonymousEvaluation: async (payload) => {
-    const res = await fetch('/api/anonymous/evaluations/redeem', {
+    const res = await fetch(apiUrl('/api/anonymous/evaluations/redeem'), {
       method: 'POST',
       credentials: 'omit',
       headers: { 'Content-Type': 'application/json' },

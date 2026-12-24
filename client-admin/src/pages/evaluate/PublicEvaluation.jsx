@@ -13,6 +13,7 @@ import {
   Clock,
 } from 'lucide-react';
 import platformService from '../../services/platformService';
+import { apiUrl } from '../../config/apiConfig';
 import logoImg from '../../assets/logo.jpg';
 
 const RATING_FIELDS = [
@@ -117,7 +118,7 @@ const PublicEvaluation = () => {
     setAuthError('');
     try {
       setLoggingIn(true);
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(apiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ identifier: loginId, password: loginPw }),
